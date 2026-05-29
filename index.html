@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#284A8A">
+    <meta name="description" content="[NOMBRE DE APP] — Descripción de tu aplicación.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="[App]">
+    <title>[Mi App]</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════
+           TEMA — Clean Blue (minimalista)
+           ═══════════════════════════════════ */
+        :root {
+            /* Tema claro · Clean Blue (minimalista, profesional) */
+            --primary-color:    #1A73E8;
+            --secondary-color:  #0D47A1;
+            --accent-color:     #42A5F5;
+            --gradient:         linear-gradient(135deg, #1A73E8 0%, #0D47A1 100%);
+            --gradient-hover:   linear-gradient(135deg, #1558C0 0%, #0A337A 100%);
+
+            /* Sistema base */
+            --success-color:   #34A853;
+            --warning-color:   #FBBC04;
+            --danger-color:    #EA4335;
+            --card-shadow:     0 4px 24px rgba(26, 115, 232, 0.10);
+            --radius:          24px;
+            --transition:      all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Superficies — blanco limpio */
+            --bg-primary:     #F1F5FB;
+            --bg-secondary:   #FFFFFF;
+            --text-primary:   #1A1A2E;
+            --text-secondary: #1A73E8;
+            --border-color:   rgba(26, 115, 232, 0.14);
+            --glass-bg:       rgba(255, 255, 255, 0.90);
+            --glass-border:   rgba(26, 115, 232, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 20px;
+            padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* App Header */
+        .mobile-header {
+            background: var(--gradient);
+            padding: 16px 20px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 24px rgba(151, 125, 232, 0.25);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .app-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .app-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.3px;
+            line-height: 1;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.15);
+        }
+
+        .app-subtitle {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.80);
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-menu button {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+        }
+
+        .user-menu button:hover {
+            background: rgba(255,255,255,0.28);
+            transform: translateY(-1px);
+        }
+
+        .date-display {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.95);
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+            white-space: nowrap;
+        }
+
+        .date-pill-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.7);
+            flex-shrink: 0;
+        }
+
+        .date-countdown {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.80);
+            font-weight: 500;
+        }
+
+        /* Modern Cards */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        /* Quick Stats App Style */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-pill {
+            background: var(--gradient);
+            padding: 15px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(124, 77, 255, 0.2);
+        }
+
+        /* Bottom Nav App Style */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: stretch;
+            padding: 0;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+            z-index: 1000;
+            height: calc(60px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 4px 6px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            position: relative;
+            min-width: 0;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 1.35rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 28px;
+            border-radius: 10px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-item .nav-label {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            line-height: 1;
+            white-space: nowrap;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+
+        .nav-item.active .nav-icon {
+            background: color-mix(in srgb, var(--primary-color) 15%, transparent);
+            transform: scale(1.05);
+        }
+
+        /* Línea indicadora arriba del tab activo */
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            right: 25%;
+            height: 2.5px;
+            background: var(--gradient);
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* ── Saludo hero — sin recuadro ── */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-greeting {
+            padding: 1.6rem 0 0.8rem;
+            animation: fadeInUp 0.45s ease both;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1.4rem;
+        }
+
+        .hero-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: var(--gradient);
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.28);
+            letter-spacing: -1px;
+        }
+
+        .hero-text { flex: 1; min-width: 0; }
+
+        .hero-saludo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0 0 3px;
+            letter-spacing: -0.4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hero-msg {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            border-radius: 18px;
+            padding: 14px 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-stat {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            display: block;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .hero-stat-lbl {
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .hero-stat-sep {
+            width: 1px;
+            height: 38px;
+            background: var(--border-color);
+            flex-shrink: 0;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 1.5rem 0;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .stat-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 20px rgba(40, 74, 138, 0.08);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(40, 74, 138, 0.15);
+            background: var(--glass-bg);
+        }
+
+        .stat-icon {
+            font-size: 1.6rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(40, 74, 138, 0.3);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .stat-item:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Acciones Rápidas */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 1.5rem 0;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .action-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px rgba(40, 74, 138, 0.08);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 48px;
+        }
+
+        .action-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(106, 17, 203, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(106, 17, 203, 0.2);
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            cursor: pointer;
+        }
+
+        .action-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .emotion-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .emotion-tag:hover {
+            border-color: var(--primary-color);
+            background: rgba(124, 77, 255, 0.05);
+        }
+
+        .emotion-tag.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(124, 77, 255, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            font-weight: 600;
+            text-align: center;
+            vertical-align: middle;
+            user-select: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            line-height: 1.5;
+            border-radius: 12px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 74, 138, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .action-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            height: 40px;
+        }
+
+        .action-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            height: 40px;
+        }
+
+        /* Cards Deslizables */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0 1.2rem 0;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-title h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .section-title h3::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .see-all {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: rgba(37, 117, 252, 0.08);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            touch-action: manipulation;
+        }
+
+        .see-all:hover {
+            background: rgba(37, 117, 252, 0.15);
+            transform: translateX(3px);
+        }
+
+        .cards-scroll {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 4px 0;
+            margin: 0.5rem 0;
+        }
+
+        .cards-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            width: 100%;
+            box-shadow: 0 4px 24px rgba(40, 74, 138, 0.08);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: visible;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(106, 17, 203, 0.03) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(40, 74, 138, 0.15);
+            border-color: rgba(106, 17, 203, 0.2);
+        }
+
+        .card:active {
+            transform: translateY(-2px) scale(0.99);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .task-item, .event-item, .person-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .task-item:last-child, .event-item:last-child, .person-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+        }
+
+        .task-text {
+            flex-grow: 1;
+            font-size: 0.9rem;
+        }
+
+        .task-priority {
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--danger-color);
+        }
+
+        .priority-medium {
+            background: rgba(253, 203, 110, 0.2);
+            color: #e17055;
+        }
+
+        .priority-low {
+            background: rgba(0, 184, 148, 0.2);
+            color: var(--success-color);
+        }
+
+        .event-time {
+            background: rgba(37, 117, 252, 0.1);
+            color: var(--secondary-color);
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-right: 10px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .person-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .person-info {
+            flex-grow: 1;
+        }
+
+        .person-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .person-relation {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        /* Botones de acción en cards */
+        .card-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn-small {
+            background: rgba(0,0,0,0.1);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .action-btn-small:hover {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .delete-btn {
+            color: var(--danger-color);
+        }
+
+        .edit-btn {
+            color: var(--secondary-color);
+        }
+
+        /* Bienestar Social */
+        .emotion-form {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            background-size: 12px;
+            padding-right: 2.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        select.form-control:focus {
+            outline: 2px solid var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .emotion-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .emotion-tag {
+            padding: 0.8rem 1rem;
+            background: var(--bg-primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid var(--border-color);
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 44px;
+        }
+
+        .emotion-tag.active {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .emoji {
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 1.8rem;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 48px;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 74, 138, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--gradient-hover);
+            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 2px 10px rgba(40, 74, 138, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .analysis-result {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .recommendation {
+            background: rgba(0, 184, 148, 0.1);
+            border-left: 4px solid var(--success-color);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 1rem;
+            padding-top: max(1rem, env(safe-area-inset-top));
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 420px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            animation: modalAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .modal-actions .btn {
+            width: auto;
+            flex: 1;
+        }
+
+        /* Estados vacíos */
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        /* Notificaciones */
+        .notification {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success-color);
+            color: white;
+            padding: 1rem 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 10001;
+            animation: notificationSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            min-width: 280px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes notificationSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        /* Tutorial de Bienvenida */
+        .tutorial-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tutorial-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 1.5rem 1.5rem;
+            max-width: 450px;
+            width: 100%;
+            max-height: 85vh;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            animation: tutorialSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow-y: auto;
+        }
+
+        @keyframes tutorialSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .tutorial-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .tutorial-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tutorial-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .tutorial-features {
+            text-align: left;
+            margin-bottom: 1.2rem;
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .tutorial-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.6rem;
+            padding: 0.6rem;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .tutorial-feature:hover {
+            transform: translateX(5px);
+            background: rgba(106, 17, 203, 0.1);
+        }
+
+        .tutorial-feature:last-child {
+            margin-bottom: 0;
+        }
+
+        .tutorial-feature-icon {
+            font-size: 1.2rem;
+            min-width: 32px;
+            text-align: center;
+        }
+
+        .tutorial-feature-text {
+            flex: 1;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .tutorial-progress {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .tutorial-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-color);
+            transition: var(--transition);
+        }
+
+        .tutorial-dot.active {
+            background: var(--primary-color);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        .tutorial-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .tutorial-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            min-height: 44px;
+        }
+
+        .tutorial-btn-skip {
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .tutorial-btn-skip:hover {
+            background: var(--border-color);
+        }
+
+        .tutorial-btn-next {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 74, 138, 0.3);
+        }
+
+        .tutorial-btn-next:hover {
+            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .tutorial-btn-next:active {
+            transform: translateY(0);
+        }
+
+        /* ========== HÁBITOS Y RACHAS ========== */
+        .habits-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 0.5rem 0 1.5rem 0;
+        }
+
+        .habit-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            border: 1.5px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: visible;
+            touch-action: manipulation;
+        }
+
+        .habit-card.completed-today {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.06), rgba(0, 230, 118, 0.02));
+        }
+
+        .habit-card:active { transform: scale(0.97); }
+
+        .habit-emoji {
+            font-size: 1.8rem;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .habit-card.completed-today .habit-emoji {
+            background: rgba(0, 230, 118, 0.15);
+        }
+
+        .habit-info { flex: 1; min-width: 0; }
+
+        .habit-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .habit-meta { display: flex; align-items: center; gap: 8px; }
+
+        .habit-streak {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .habit-streak.on-fire { color: #ff6b35; }
+
+        .habit-category-badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: rgba(151, 125, 232, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .habit-check-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2.5px solid var(--border-color);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            z-index: 2;
+        }
+
+        .habit-card.completed-today .habit-check-btn {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .habit-delete-btn {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(255, 82, 82, 0.10);
+            border: 1.5px solid rgba(255, 82, 82, 0.2);
+            color: var(--danger-color);
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            opacity: 1;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .habit-delete-btn:active {
+            background: rgba(255, 82, 82, 0.22);
+            transform: scale(0.93);
+        }
+
+        .habits-day-progress {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .habits-day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .habits-day-title { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+        .habits-day-count { font-size: 0.85rem; font-weight: 700; color: var(--primary-color); }
+
+        .habits-progress-bar {
+            height: 8px;
+            background: var(--bg-primary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .habits-progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes habitComplete {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.12); }
+            70% { transform: scale(0.96); }
+            100% { transform: scale(1); }
+        }
+
+        .habit-card.just-completed { animation: habitComplete 0.4s ease; }
+
+        .category-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+        .category-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border-color);
+            background: transparent;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+        }
+
+        .category-pill.selected {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .emoji-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+        .emoji-option {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(151, 125, 232, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* ========== REVISIÓN SEMANAL ========== */
+        .review-wizard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1rem 0 1.5rem;
+            padding: 0 4px;
+        }
+
+        .review-progress-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .review-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-color);
+            transition: var(--transition);
+        }
+
+        .review-dot.active {
+            background: var(--primary-color);
+            width: 28px;
+            border-radius: 5px;
+        }
+
+        .review-dot.done {
+            background: var(--success-color);
+        }
+
+        .review-step-label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .review-step-card {
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            animation: fadeInUp 0.35s ease;
+        }
+
+        .review-step-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        .review-step-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.4rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .review-step-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .review-context-box {
+            background: var(--bg-primary);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .review-context-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            padding: 4px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .review-context-row:last-child { border-bottom: none; }
+
+        .review-context-label { color: var(--text-secondary); }
+        .review-context-value { font-weight: 700; color: var(--primary-color); }
+
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 0.5rem 0;
+        }
+
+        .mood-btn {
+            padding: 14px 8px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-primary);
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .mood-btn .mood-emoji { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+
+        .mood-btn.selected {
+            border-color: var(--primary-color);
+            background: rgba(124,77,255,0.08);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(124,77,255,0.15);
+        }
+
+        .stars-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .star-btn {
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            filter: grayscale(1) opacity(0.4);
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .star-btn.active {
+            filter: none;
+            transform: scale(1.15);
+        }
+
+        .review-textarea {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            resize: none;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .review-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(124,77,255,0.1);
+        }
+
+        .review-textarea::placeholder { color: var(--text-secondary); }
+
+        .review-wizard-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 1.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Tarjetas del resumen */
+        .summary-hero {
+            background: var(--gradient);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-hero::before {
+            content: '';
+            position: absolute;
+            top: -30px; right: -30px;
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .summary-score {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .summary-score-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .summary-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .summary-card-icon { font-size: 1.8rem; margin-bottom: 6px; }
+        .summary-card-value { font-size: 1.4rem; font-weight: 700; color: var(--primary-color); }
+        .summary-card-label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
+
+        .insight-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.2rem;
+        }
+
+        .insight-card-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .insight-card-content {
+            font-size: 0.93rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .insight-highlight {
+            display: inline-block;
+            background: rgba(124,77,255,0.1);
+            color: var(--primary-color);
+            border-radius: 8px;
+            padding: 2px 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        /* Tarjeta del historial */
+        .review-history-card {
+            background: var(--bg-secondary);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .review-history-card:hover { transform: translateY(-2px); }
+
+        .review-history-emoji {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .review-history-info { flex: 1; min-width: 0; }
+        .review-history-date { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 2px; }
+        .review-history-title { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+        .review-history-score { font-size: 1.4rem; font-weight: 800; color: var(--primary-color); }
+
+        /* ── Toggle switch estilo iOS para notificaciones ── */
+        .notif-toggle input:checked + .notif-slider { background: var(--gradient); }
+        .notif-toggle input:checked + .notif-slider:before { transform: translateX(20px); }
+        .notif-slider {
+            position: absolute; inset: 0;
+            background: var(--border-color);
+            border-radius: 24px;
+            transition: var(--transition);
+        }
+        .notif-slider:before {
+            content: '';
+            position: absolute;
+            width: 18px; height: 18px;
+            left: 3px; bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: var(--transition);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+    
+        /* Auth screen centrado en cualquier pantalla */
+        #auth-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            background: var(--bg-primary);
+            z-index: 9999;
+        }
+        #auth-screen.hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════
+         PANTALLA DE AUTENTICACIÓN
+         (Reutilizar tal cual — conecta con Firebase)
+         ═══════════════════════════════════════ -->
+    <div id="auth-screen">
+
+        <div style="text-align:center; margin-bottom:2rem; animation:fadeInUp 0.6s ease both;">
+            <div style="font-size:4rem; margin-bottom:0.5rem;">🏷️</div><!-- CAMBIAR ÍCONO -->
+            <h1 style="font-size:2.2rem; font-weight:800; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin:0;">[Mi App]</h1><!-- CAMBIAR NOMBRE -->
+            <p style="color:var(--text-secondary); margin-top:6px; font-size:0.95rem;">[Subtítulo de la app]</p><!-- CAMBIAR -->
+        </div>
+
+        <div style="width:100%; max-width:420px; background:var(--bg-secondary); border-radius:28px; padding:28px; box-shadow:var(--card-shadow); border:1px solid var(--border-color); animation:fadeInUp 0.6s ease 0.1s both;">
+            <div style="display:flex; background:var(--bg-primary); border-radius:14px; padding:4px; margin-bottom:24px; gap:4px;">
+                <button id="tab-login" onclick="switchAuthTab('login')" style="flex:1; padding:10px; border:none; border-radius:10px; font-weight:600; font-size:0.9rem; cursor:pointer; background:var(--gradient); color:white; transition:var(--transition);">
+                    Entrar
+                </button>
+                <button id="tab-register" onclick="switchAuthTab('register')" style="flex:1; padding:10px; border:none; border-radius:10px; font-weight:600; font-size:0.9rem; cursor:pointer; background:transparent; color:var(--text-secondary); transition:var(--transition);">
+                    Crear cuenta
+                </button>
+            </div>
+
+            <div id="auth-login-form">
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">✉️ Correo electrónico</label>
+                        <input id="login-email" type="email" placeholder="tu@correo.com" autocomplete="email"
+                            style="width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--border-color); background:var(--bg-primary); color:var(--text-primary); font-size:0.95rem; font-family:Poppins,sans-serif; outline:none; transition:var(--transition);"
+                            onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='var(--border-color)'">
+                    </div>
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">🔒 Contraseña</label>
+                        <input id="login-password" type="password" placeholder="Tu contraseña" autocomplete="current-password"
+                            style="width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--border-color); background:var(--bg-primary); color:var(--text-primary); font-size:0.95rem; font-family:Poppins,sans-serif; outline:none; transition:var(--transition);"
+                            onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='var(--border-color)'">
+                    </div>
+                    <button onclick="handleLogin()" id="login-btn" style="width:100%; padding:14px; background:var(--gradient); color:white; border:none; border-radius:14px; font-size:1rem; font-weight:700; cursor:pointer; transition:var(--transition); font-family:Poppins,sans-serif;">
+                        Entrar 🏷️
+                    </button>
+                    <div id="login-error" style="display:none; color:var(--danger-color); font-size:0.85rem; text-align:center; padding:8px; background:rgba(255,82,82,0.08); border-radius:10px;"></div>
+                    <button onclick="handleForgotPassword()" style="background:none; border:none; color:var(--text-secondary); font-size:0.82rem; cursor:pointer; text-decoration:underline; font-family:Poppins,sans-serif;">
+                        Olvidé mi contraseña
+                    </button>
+                </div>
+            </div>
+
+            <div id="auth-register-form" style="display:none;">
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">👤 ¿Cómo te llamas?</label>
+                        <input id="register-name" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="30"
+                            style="width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--border-color); background:var(--bg-primary); color:var(--text-primary); font-size:0.95rem; font-family:Poppins,sans-serif; outline:none; transition:var(--transition);"
+                            onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='var(--border-color)'">
+                    </div>
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">✉️ Correo electrónico</label>
+                        <input id="register-email" type="email" placeholder="tu@correo.com" autocomplete="email"
+                            style="width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--border-color); background:var(--bg-primary); color:var(--text-primary); font-size:0.95rem; font-family:Poppins,sans-serif; outline:none; transition:var(--transition);"
+                            onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='var(--border-color)'">
+                    </div>
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:6px;">🔒 Contraseña <span style="color:var(--text-secondary); font-weight:400;">(mín. 6 caracteres)</span></label>
+                        <input id="register-password" type="password" placeholder="Crea una contraseña" autocomplete="new-password"
+                            style="width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--border-color); background:var(--bg-primary); color:var(--text-primary); font-size:0.95rem; font-family:Poppins,sans-serif; outline:none; transition:var(--transition);"
+                            onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='var(--border-color)'">
+                    </div>
+                    <button onclick="handleRegister()" id="register-btn" style="width:100%; padding:14px; background:var(--gradient); color:white; border:none; border-radius:14px; font-size:1rem; font-weight:700; cursor:pointer; transition:var(--transition); font-family:Poppins,sans-serif;">
+                        Crear mi cuenta 🏷️
+                    </button>
+                    <div id="register-error" style="display:none; color:var(--danger-color); font-size:0.85rem; text-align:center; padding:8px; background:rgba(255,82,82,0.08); border-radius:10px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <p style="margin-top:1.5rem; font-size:0.75rem; color:var(--text-secondary); text-align:center;">
+            Tus datos se guardan de forma segura en la nube ☁️
+        </p>
+    </div>
+
+    <!-- Overlay de carga -->
+    <div id="sync-overlay" style="display:none; position:fixed; inset:0; background:var(--bg-primary); z-index:9998; flex-direction:column; align-items:center; justify-content:center; gap:16px;">
+        <div style="font-size:3rem; animation:wave 1.5s ease-in-out infinite; display:inline-block;">🏷️</div><!-- CAMBIAR ÍCONO -->
+        <p id="sync-message" style="font-size:1rem; font-weight:600; color:var(--text-primary);">Cargando...</p>
+        <div style="width:160px; height:4px; background:var(--border-color); border-radius:2px; overflow:hidden;">
+            <div style="height:100%; background:var(--gradient); border-radius:2px; animation:loadBar 1.5s ease-in-out infinite;"></div>
+        </div>
+    </div>
+    <style>
+        @keyframes loadBar {
+            0%   { width:0%; transform:translateX(0); }
+            50%  { width:60%; }
+            100% { width:100%; transform:translateX(160px); }
+        }
+    </style>
+
+    <!-- ═══════════════════════════════════════
+         HEADER PRINCIPAL
+         ═══════════════════════════════════════ -->
+    <header class="mobile-header" id="app-header" style="display:none;">
+        <div class="header-content">
+            <div class="header-main">
+                <div class="logo-section">
+                    <div class="app-icon">🏷️</div><!-- CAMBIAR ÍCONO -->
+                    <div class="app-info">
+                        <h1 class="app-title">[Mi App]</h1><!-- CAMBIAR NOMBRE -->
+                        <p class="app-subtitle" id="header-subtitle">Bienvenido</p>
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <button id="settings-btn" aria-label="Ajustes">⚙️</button>
+                </div>
+            </div>
+            <div class="date-display" id="current-date-wrapper">
+                <div class="date-pill">
+                    <div class="date-pill-dot"></div>
+                    <span id="current-date-text">Cargando...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notificación flotante -->
+    <div class="notification" id="notification"></div>
+
+    <!-- ═══════════════════════════════════════
+         CONTENIDO PRINCIPAL — 5 SECCIONES GENÉRICAS
+         Renombra cada sección según tu tema
+         ═══════════════════════════════════════ -->
+    <main class="container" id="app-main" style="display:none;">
+
+        <!-- ── SECCIÓN 1: INICIO (Dashboard) ── -->
+        <div id="page-inicio" class="page-section">
+            <div class="hero-greeting">
+                <div class="hero-top">
+                    <div class="hero-avatar" id="hero-avatar">U</div>
+                    <div class="hero-text">
+                        <p class="hero-saludo" id="greeting-title">Hola</p>
+                        <p class="hero-msg" id="welcome-message">Bienvenido a tu app</p>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" id="stat-a">0</span>
+                        <span class="hero-stat-lbl">[Métrica A]</span><!-- CAMBIAR -->
+                    </div>
+                    <div class="hero-stat-sep"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" id="stat-b">0</span>
+                        <span class="hero-stat-lbl">[Métrica B]</span><!-- CAMBIAR -->
+                    </div>
+                    <div class="hero-stat-sep"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" id="stat-c">0</span>
+                        <span class="hero-stat-lbl">[Métrica C]</span><!-- CAMBIAR -->
+                    </div>
+                </div>
+                <span id="greeting-emoji" style="display:none;"></span>
+            </div>
+
+            <!-- Acciones Rápidas — agrega los botones que necesites -->
+            <div class="quick-actions">
+                <button class="action-btn" onclick="openModal('modal-agregar')">
+                    <div class="action-emoji">➕</div>
+                    <span>Agregar</span><!-- CAMBIAR -->
+                </button>
+                <button class="action-btn" onclick="navigateToPage('seccion1')">
+                    <div class="action-emoji">📋</div>
+                    <span>[Sección 1]</span><!-- CAMBIAR -->
+                </button>
+                <button class="action-btn" onclick="navigateToPage('seccion2')">
+                    <div class="action-emoji">📊</div>
+                    <span>[Sección 2]</span><!-- CAMBIAR -->
+                </button>
+                <button class="action-btn" onclick="navigateToPage('seccion3')">
+                    <div class="action-emoji">🔍</div>
+                    <span>[Sección 3]</span><!-- CAMBIAR -->
+                </button>
+            </div>
+
+            <!-- Lista de items del Inicio -->
+            <div class="section-title">
+                <h3 id="inicio-list-title">[Tus Items] 📋</h3><!-- CAMBIAR -->
+                <button class="see-all" onclick="openModal('modal-agregar')" style="padding:10px 18px;">+ Nuevo</button>
+            </div>
+            <div id="inicio-list-container">
+                <!-- Los items se renderizan aquí via JS -->
+            </div>
+        </div>
+
+        <!-- ── SECCIÓN 2 ── -->
+        <div id="page-seccion1" class="page-section" style="display:none;">
+            <div class="section-title" style="margin-top:1rem;">
+                <h3>[Sección 1] 📁</h3><!-- CAMBIAR nombre y emoji -->
+                <button class="see-all" onclick="openModal('modal-agregar')" style="padding:10px 18px;">+ Nuevo</button>
+            </div>
+            <!-- Estadísticas opcionales -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="s1-stat1">0</div>
+                        <div class="stat-label">[Stat 1]</div><!-- CAMBIAR -->
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="s1-stat2">0</div>
+                        <div class="stat-label">[Stat 2]</div><!-- CAMBIAR -->
+                    </div>
+                </div>
+            </div>
+            <!-- Lista vacía — reemplazar con tu contenido -->
+            <div id="seccion1-list-container"></div>
+        </div>
+
+        <!-- ── SECCIÓN 3 ── -->
+        <div id="page-seccion2" class="page-section" style="display:none;">
+            <div class="section-title" style="margin-top:1rem;">
+                <h3>[Sección 2] 📊</h3><!-- CAMBIAR nombre y emoji -->
+                <button class="see-all" onclick="openModal('modal-agregar')" style="padding:10px 18px;">+ Nuevo</button>
+            </div>
+            <div id="seccion2-list-container"></div>
+        </div>
+
+        <!-- ── SECCIÓN 4 ── -->
+        <div id="page-seccion3" class="page-section" style="display:none;">
+            <div class="section-title" style="margin-top:1rem;">
+                <h3>[Sección 3] 🔍</h3><!-- CAMBIAR nombre y emoji -->
+                <button class="see-all" onclick="openModal('modal-agregar')" style="padding:10px 18px;">+ Nuevo</button>
+            </div>
+            <div id="seccion3-list-container"></div>
+        </div>
+
+        <!-- ── SECCIÓN 5: MÁS / CONFIGURACIÓN ── -->
+        <div id="page-mas" class="page-section" style="display:none;">
+            <div class="section-title" style="margin-top:1rem;">
+                <h3>Más opciones ⚙️</h3>
+            </div>
+            <div class="card">
+                <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">Usa esta sección para ajustes adicionales, información o lo que necesites.</p>
+                <button class="btn btn-primary" onclick="showSettingsModal()">Abrir ajustes ⚙️</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════
+         NAVEGACIÓN INFERIOR
+         data-page debe coincidir con id="page-X"
+         ═══════════════════════════════════════ -->
+    <nav class="bottom-nav" id="app-nav" style="display:none;">
+        <a href="#" class="nav-item active" data-page="inicio">
+            <div class="nav-icon">🏠</div>
+            <span class="nav-label">Inicio</span>
+        </a>
+        <a href="#" class="nav-item" data-page="seccion1">
+            <div class="nav-icon">📁</div>
+            <span class="nav-label">[Secc 1]</span><!-- CAMBIAR -->
+        </a>
+        <a href="#" class="nav-item" data-page="seccion2">
+            <div class="nav-icon">📊</div>
+            <span class="nav-label">[Secc 2]</span><!-- CAMBIAR -->
+        </a>
+        <a href="#" class="nav-item" data-page="seccion3">
+            <div class="nav-icon">🔍</div>
+            <span class="nav-label">[Secc 3]</span><!-- CAMBIAR -->
+        </a>
+        <a href="#" class="nav-item" data-page="mas">
+            <div class="nav-icon">⚙️</div>
+            <span class="nav-label">Más</span>
+        </a>
+    </nav>
+
+    <!-- ═══════════════════════════════════════
+         MODAL GENÉRICO — "Agregar item"
+         Personaliza los campos según tu app
+         ═══════════════════════════════════════ -->
+    <div class="modal" id="modal-agregar">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nuevo item ➕</h3><!-- CAMBIAR título -->
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-agregar">
+                <!-- CAMPO 1 — Nombre / título principal -->
+                <div class="form-group">
+                    <label for="item-nombre">Nombre</label><!-- CAMBIAR label -->
+                    <input type="text" id="item-nombre" class="form-control" placeholder="Ej: ..." required><!-- CAMBIAR placeholder -->
+                </div>
+
+                <!-- CAMPO 2 — Descripción (opcional) -->
+                <div class="form-group">
+                    <label for="item-descripcion">Descripción <span style="color:var(--text-secondary); font-weight:400;">(opcional)</span></label>
+                    <textarea id="item-descripcion" class="form-control" rows="3" placeholder="Detalles..."></textarea>
+                </div>
+
+                <!-- CAMPO 3 — Categoría / Tipo (opcional — puedes eliminar) -->
+                <div class="form-group">
+                    <label for="item-tipo">Tipo</label><!-- CAMBIAR label -->
+                    <select id="item-tipo" class="form-control">
+                        <option value="tipo1">[Tipo 1]</option><!-- CAMBIAR opciones -->
+                        <option value="tipo2">[Tipo 2]</option>
+                        <option value="tipo3">[Tipo 3]</option>
+                    </select>
+                </div>
+
+                <!-- AGREGA MÁS CAMPOS AQUÍ según tu tema -->
+
+                <button type="submit" class="btn btn-primary">Guardar ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación de eliminación -->
+    <div class="modal" id="modal-confirmar-eliminar">
+        <div class="modal-content" style="max-width:360px;">
+            <div class="modal-header">
+                <h3>¿Eliminar?</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p id="delete-confirm-msg" style="color:var(--text-secondary); margin-bottom:1.5rem;">¿Estás seguro de eliminar este item?</p>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeAllModals()">Cancelar</button>
+                <button class="btn btn-danger" id="btn-confirmar-eliminar">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════
+        //  DATOS DE LA APP — Estructura genérica
+        //  Añade/quita propiedades según tu tema
+        // ═══════════════════════════════════════════════════════
+        let appData = {
+            items: []           // Array principal de items — personalizar según tu app
+            // Puedes agregar más arrays: categorias: [], eventos: [], etc.
+        };
+
+        let itemPendienteEliminar = null;
+
+
+
+        // ═══════════════════════════════════════════════════════
+        //  FIREBASE AUTH + SYNC
+        //  ⚠️ Cambia FIREBASE_URL y FIREBASE_API_KEY si usas otro proyecto Firebase
+        // ═══════════════════════════════════════════════════════
+        const FIREBASE_URL     = 'https://bdfirebase-62a1b-default-rtdb.firebaseio.com';
+        const FIREBASE_API_KEY = 'AIzaSyB1LozSlXJhESrDoC38ZE9ukNraulgyUkU';
+
+        let currentUser = null;
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('auth-login-form').style.display    = isLogin ? 'block' : 'none';
+            document.getElementById('auth-register-form').style.display = isLogin ? 'none'  : 'block';
+            document.getElementById('tab-login').style.background    = isLogin ? 'var(--gradient)' : 'transparent';
+            document.getElementById('tab-login').style.color         = isLogin ? 'white' : 'var(--text-secondary)';
+            document.getElementById('tab-register').style.background = isLogin ? 'transparent' : 'var(--gradient)';
+            document.getElementById('tab-register').style.color      = isLogin ? 'var(--text-secondary)' : 'white';
+            document.getElementById('login-error').style.display     = 'none';
+            document.getElementById('register-error').style.display  = 'none';
+        }
+
+        function showAuthError(formType, msg) {
+            const el = document.getElementById(formType + '-error');
+            if (el) { el.textContent = msg; el.style.display = 'block'; }
+        }
+
+        function setAuthLoading(btnId, loading, originalText) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.disabled = loading;
+            btn.textContent = loading ? '⏳ Cargando...' : originalText;
+            btn.style.opacity = loading ? '0.7' : '1';
+        }
+
+        async function handleRegister() {
+            const name     = document.getElementById('register-name').value.trim();
+            const email    = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value;
+            if (!name)               return showAuthError('register', 'Escribe tu nombre');
+            if (!email)              return showAuthError('register', 'Escribe tu correo');
+            if (password.length < 6) return showAuthError('register', 'La contraseña debe tener al menos 6 caracteres');
+            setAuthLoading('register-btn', true, 'Crear mi cuenta 🏷️');
+            document.getElementById('register-error').style.display = 'none';
+            try {
+                const res  = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_API_KEY}`,
+                    { method:'POST', headers:{'Content-Type':'application/json'},
+                       body: JSON.stringify({ email, password, returnSecureToken: true }) });
+                const data = await res.json();
+                if (data.error) throw new Error(translateAuthError(data.error.message));
+                await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${FIREBASE_API_KEY}`,
+                    { method:'POST', headers:{'Content-Type':'application/json'},
+                       body: JSON.stringify({ idToken: data.idToken, displayName: name, returnSecureToken: false }) }).catch(()=>{});
+                saveSession({ uid: data.localId, email: data.email, displayName: name, idToken: data.idToken, refreshToken: data.refreshToken });
+                await enterApp(name);
+            } catch(err) {
+                showAuthError('register', err.message || 'Error al crear la cuenta');
+            } finally {
+                setAuthLoading('register-btn', false, 'Crear mi cuenta 🏷️');
+            }
+        }
+
+        async function handleLogin() {
+            const email    = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!email)    return showAuthError('login', 'Escribe tu correo');
+            if (!password) return showAuthError('login', 'Escribe tu contraseña');
+            setAuthLoading('login-btn', true, 'Entrar 🏷️');
+            document.getElementById('login-error').style.display = 'none';
+            try {
+                const res  = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`,
+                    { method:'POST', headers:{'Content-Type':'application/json'},
+                       body: JSON.stringify({ email, password, returnSecureToken: true }) });
+                const data = await res.json();
+                if (data.error) throw new Error(translateAuthError(data.error.message));
+                const displayName = data.displayName || email.split('@')[0];
+                saveSession({ uid: data.localId, email: data.email, displayName, idToken: data.idToken, refreshToken: data.refreshToken });
+                await enterApp(displayName);
+            } catch(err) {
+                showAuthError('login', err.message || 'Error al iniciar sesión');
+            } finally {
+                setAuthLoading('login-btn', false, 'Entrar 🏷️');
+            }
+        }
+
+        async function handleForgotPassword() {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) return showAuthError('login', 'Escribe tu correo primero');
+            try {
+                await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${FIREBASE_API_KEY}`,
+                    { method:'POST', headers:{'Content-Type':'application/json'},
+                       body: JSON.stringify({ requestType:'PASSWORD_RESET', email }) });
+                document.getElementById('login-error').style.cssText = 'display:block; color:var(--success-color); background:rgba(0,230,118,0.1);';
+                document.getElementById('login-error').textContent = '✅ Correo de recuperación enviado';
+            } catch(e) {
+                showAuthError('login', 'No se pudo enviar el correo');
+            }
+        }
+
+        function saveSession(user) {
+            currentUser = user;
+            localStorage.setItem('appSession', JSON.stringify(user));
+        }
+
+        function handleLogout() {
+            if (!confirm('¿Cerrar sesión? Tus datos están guardados en la nube.')) return;
+            currentUser = null;
+            localStorage.removeItem('appSession');
+            appData = { items: [] };
+            document.getElementById('app-header').style.display = 'none';
+            document.getElementById('app-main').style.display   = 'none';
+            document.getElementById('app-nav').style.display    = 'none';
+            document.getElementById('auth-screen').classList.remove('hidden');
+            document.getElementById('login-email').value    = '';
+            document.getElementById('login-password').value = '';
+            switchAuthTab('login');
+        }
+
+        async function enterApp(displayName) {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('sync-overlay').style.display = 'flex';
+            document.getElementById('sync-message').textContent = `Hola ${displayName}, cargando...`;
+            try {
+                await loadDataFromFirebase();
+            } catch(err) {
+                console.warn('Firebase load falló:', err.message);
+            } finally {
+                document.getElementById('sync-overlay').style.display = 'none';
+                document.getElementById('app-header').style.display   = '';
+                document.getElementById('app-main').style.display     = '';
+                document.getElementById('app-nav').style.display      = '';
+            }
+            updateGreeting(displayName);
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            setupNavigation();
+            setupForms();
+            renderAll();
+        }
+
+        function translateAuthError(code) {
+            const map = {
+                'EMAIL_EXISTS':              'Este correo ya tiene una cuenta.',
+                'INVALID_EMAIL':             'Correo inválido.',
+                'WEAK_PASSWORD':             'La contraseña debe tener al menos 6 caracteres.',
+                'EMAIL_NOT_FOUND':           'No existe una cuenta con este correo.',
+                'INVALID_PASSWORD':          'Contraseña incorrecta.',
+                'USER_DISABLED':             'Esta cuenta fue deshabilitada.',
+                'TOO_MANY_ATTEMPTS_TRY_LATER':'Demasiados intentos. Intenta más tarde.',
+                'INVALID_LOGIN_CREDENTIALS': 'Correo o contraseña incorrectos.',
+                'MISSING_PASSWORD':          'Escribe tu contraseña.',
+            };
+            return map[code] || 'Error: ' + code;
+        }
+
+        async function checkExistingSession() {
+            const saved = localStorage.getItem('appSession');
+            if (!saved) {
+                document.getElementById('auth-screen').classList.remove('hidden');
+                return;
+            }
+            try {
+                currentUser = JSON.parse(saved);
+                if (currentUser.refreshToken) {
+                    try {
+                        const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE_API_KEY}`,
+                            { method:'POST', headers:{'Content-Type':'application/json'},
+                               body: JSON.stringify({ grant_type:'refresh_token', refresh_token: currentUser.refreshToken }) });
+                        const rd = await r.json();
+                        if (rd.id_token) {
+                            currentUser.idToken      = rd.id_token;
+                            currentUser.refreshToken = rd.refresh_token || currentUser.refreshToken;
+                            localStorage.setItem('appSession', JSON.stringify(currentUser));
+                        }
+                    } catch(e) { console.warn('Token refresh falló:', e.message); }
+                }
+                const displayName = currentUser.displayName || currentUser.email?.split('@')[0] || 'Usuario';
+                await enterApp(displayName);
+            } catch(e) {
+                localStorage.removeItem('appSession');
+                currentUser = null;
+                document.getElementById('auth-screen').classList.remove('hidden');
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  FIREBASE REALTIME DATABASE — Guardar / Cargar
+        // ═══════════════════════════════════════════════════════
+        function userPath() {
+            return currentUser ? `${FIREBASE_URL}/users/${currentUser.uid}` : null;
+        }
+
+        async function loadDataFromFirebase() {
+            const path = userPath();
+            if (!path) return;
+            try {
+                const token = currentUser?.idToken || '';
+                const url   = `${path}/data.json${token ? '?auth=' + token : ''}`;
+                const ctrl  = new AbortController();
+                const tid   = setTimeout(() => ctrl.abort(), 8000);
+                const res   = await fetch(url, { signal: ctrl.signal });
+                clearTimeout(tid);
+                if (!res.ok) throw new Error('GET ' + res.status);
+                const remote = await res.json();
+                if (remote) {
+                    appData = { items: remote.items || [] };
+                    // Agrega aquí más propiedades si las tienes: categorias: remote.categorias || []
+                    localStorage.setItem('appLocalData', JSON.stringify(appData));
+                }
+            } catch(err) {
+                console.warn('Firebase load falló, usando datos locales:', err.message);
+                const saved = localStorage.getItem('appLocalData');
+                if (saved) try { appData = JSON.parse(saved); } catch(e) {}
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('appLocalData', JSON.stringify(appData));
+            const path  = userPath();
+            const token = currentUser?.idToken || '';
+            if (!path) return;
+            fetch(`${path}/data.json${token ? '?auth=' + token : ''}`, {
+                method:  'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(appData)
+            }).catch(err => console.warn('Firebase sync falló (guardado localmente):', err.message));
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  NAVEGACIÓN
+        // ═══════════════════════════════════════════════════════
+        function navigateToPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(s => s.style.display = 'none');
+            const page = document.getElementById('page-' + pageName);
+            if (page) page.style.display = 'block';
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.querySelector(`.nav-item[data-page="${pageName}"]`)?.classList.add('active');
+            // Aquí puedes agregar lógica específica por página:
+            // if (pageName === 'seccion1') { renderSeccion1(); }
+            renderAll();
+        }
+
+        function setupNavigation() {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navigateToPage(this.getAttribute('data-page'));
+                });
+            });
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', e => { if (e.target === modal) closeAllModals(); });
+            });
+            const settingsBtn = document.getElementById('settings-btn');
+            if (settingsBtn) settingsBtn.addEventListener('click', showSettingsModal);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  CRUD GENÉRICO — Items
+        //  Personaliza la estructura de cada item según tu app
+        // ═══════════════════════════════════════════════════════
+        function setupForms() {
+            const form = document.getElementById('form-agregar');
+            if (form) form.addEventListener('submit', handleFormSubmit);
+
+            const btnEliminar = document.getElementById('btn-confirmar-eliminar');
+            if (btnEliminar) btnEliminar.addEventListener('click', confirmarEliminar);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const nombre      = document.getElementById('item-nombre').value.trim();
+            const descripcion = document.getElementById('item-descripcion').value.trim();
+            const tipo        = document.getElementById('item-tipo').value;
+            if (!nombre) return showNotification('Escribe un nombre', 'error');
+
+            // ── Construye tu item aquí ──
+            const newItem = {
+                id:          Date.now(),
+                nombre:      nombre,
+                descripcion: descripcion,
+                tipo:        tipo,
+                fecha:       new Date().toISOString().split('T')[0],
+                // Agrega más campos según tu app
+            };
+
+            appData.items.push(newItem);
+            saveData();
+            renderAll();
+            closeAllModals();
+            showNotification('Item guardado ✅');
+            e.target.reset();
+        }
+
+        function eliminarItem(id) {
+            itemPendienteEliminar = id;
+            document.getElementById('delete-confirm-msg').textContent = '¿Estás seguro de eliminar este item?';
+            openModal('modal-confirmar-eliminar');
+        }
+
+        function confirmarEliminar() {
+            if (itemPendienteEliminar === null) return;
+            appData.items = appData.items.filter(i => i.id !== itemPendienteEliminar);
+            itemPendienteEliminar = null;
+            saveData();
+            renderAll();
+            closeAllModals();
+            showNotification('Item eliminado');
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  RENDER — Dibuja los items en pantalla
+        //  Personaliza la tarjeta HTML según tu app
+        // ═══════════════════════════════════════════════════════
+        function renderAll() {
+            renderListaInicio();
+            renderSeccion1();
+            renderSeccion2();
+            renderSeccion3();
+            updateStats();
+        }
+
+        function renderItemCard(item) {
+            // ── Personaliza el diseño de cada tarjeta aquí ──
+            return `
+            <div class="card" style="margin-bottom:12px; position:relative;">
+                <div class="card-actions">
+                    <button class="action-btn-small delete-btn" onclick="eliminarItem(${item.id})" title="Eliminar">
+                        <i class="fas fa-trash" style="color:var(--danger-color);"></i>
+                    </button>
+                </div>
+                <div style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">${item.nombre}</div>
+                ${item.descripcion ? `<div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:6px;">${item.descripcion}</div>` : ''}
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <span style="font-size:0.72rem; background:var(--gradient); color:white; padding:3px 10px; border-radius:20px;">${item.tipo}</span>
+                    <span style="font-size:0.72rem; color:var(--text-secondary);">${item.fecha}</span>
+                </div>
+            </div>`;
+        }
+
+        function emptyState(mensaje) {
+            return `<div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>${mensaje}</p>
+                <button class="btn btn-primary" style="margin-top:1rem; width:auto; padding:10px 24px;" onclick="openModal('modal-agregar')">+ Agregar</button>
+            </div>`;
+        }
+
+        function renderListaInicio() {
+            const el = document.getElementById('inicio-list-container');
+            if (!el) return;
+            const recent = appData.items.slice(-5).reverse();
+            el.innerHTML = recent.length > 0
+                ? recent.map(renderItemCard).join('')
+                : emptyState('Aún no hay items. ¡Agrega el primero!');
+        }
+
+        function renderSeccion1() {
+            const el = document.getElementById('seccion1-list-container');
+            if (!el) return;
+            // ── Filtra y ordena según tu lógica ──
+            const items = appData.items.filter(i => i.tipo === 'tipo1');
+            el.innerHTML = items.length > 0
+                ? items.map(renderItemCard).join('')
+                : emptyState('No hay items de [Tipo 1].');
+        }
+
+        function renderSeccion2() {
+            const el = document.getElementById('seccion2-list-container');
+            if (!el) return;
+            const items = appData.items.filter(i => i.tipo === 'tipo2');
+            el.innerHTML = items.length > 0
+                ? items.map(renderItemCard).join('')
+                : emptyState('No hay items de [Tipo 2].');
+        }
+
+        function renderSeccion3() {
+            const el = document.getElementById('seccion3-list-container');
+            if (!el) return;
+            const items = appData.items.filter(i => i.tipo === 'tipo3');
+            el.innerHTML = items.length > 0
+                ? items.map(renderItemCard).join('')
+                : emptyState('No hay items de [Tipo 3].');
+        }
+
+        function updateStats() {
+            const total = appData.items.length;
+            const el = id => document.getElementById(id);
+            if (el('stat-a')) el('stat-a').textContent = total;
+            if (el('stat-b')) el('stat-b').textContent = appData.items.filter(i=>i.tipo==='tipo1').length;
+            if (el('stat-c')) el('stat-c').textContent = appData.items.filter(i=>i.tipo==='tipo2').length;
+            if (el('s1-stat1')) el('s1-stat1').textContent = appData.items.filter(i=>i.tipo==='tipo1').length;
+            if (el('s1-stat2')) el('s1-stat2').textContent = appData.items.filter(i=>i.tipo==='tipo2').length;
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  UTILIDADES
+        // ═══════════════════════════════════════════════════════
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if (m) m.style.display = 'flex';
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        }
+
+        function showNotification(message, type = 'success') {
+            const n = document.getElementById('notification');
+            if (!n) return;
+            n.textContent = message;
+            n.style.background = type === 'error' ? 'var(--danger-color)' : type === 'info' ? 'var(--secondary-color)' : 'var(--success-color)';
+            n.style.display = 'block';
+            n.style.opacity = '1';
+            setTimeout(() => {
+                n.style.opacity = '0';
+                setTimeout(() => n.style.display = 'none', 300);
+            }, 2500);
+        }
+
+        function updateDateTime() {
+            const now  = new Date();
+            const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+            const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+            const dateStr = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]}`;
+            const el = document.getElementById('current-date-text');
+            if (el) el.textContent = dateStr;
+        }
+
+        function updateGreeting(name) {
+            const hour   = new Date().getHours();
+            const saludo = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+            const title  = document.getElementById('greeting-title');
+            const msg    = document.getElementById('welcome-message');
+            const sub    = document.getElementById('header-subtitle');
+            const avatar = document.getElementById('hero-avatar');
+            if (title)  title.textContent  = `${saludo}, ${name}`;
+            if (msg)    msg.textContent    = 'Bienvenido a tu app';// CAMBIAR mensaje
+            if (sub)    sub.textContent    = name;
+            if (avatar) avatar.textContent = name.charAt(0).toUpperCase();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  MODAL DE AJUSTES — Temas + Cuenta
+        // ═══════════════════════════════════════════════════════
+        function showSettingsModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+
+            modal.innerHTML = `
+                <div class="modal-content" style="padding:0; overflow:hidden;">
+                    <div style="background:var(--gradient); padding:20px 20px 16px; position:relative;">
+                        <button class="close-modal-settings" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.2); border:none; color:white; width:30px; height:30px; border-radius:50%; font-size:1.1rem; cursor:pointer;">×</button>
+                        <div style="font-size:1.5rem; margin-bottom:4px;">⚙️</div>
+                        <h3 style="color:white; font-size:1.1rem; font-weight:700; margin:0;">Ajustes</h3>
+                    </div>
+                    <div style="padding:20px; display:flex; flex-direction:column; gap:20px; max-height:440px; overflow-y:auto;">
+                        <div>
+                            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-secondary); margin-bottom:10px;">🗄️ Datos</div>
+                            <div style="background:var(--bg-primary); border-radius:14px; padding:14px; margin-bottom:8px;">
+                                <div style="font-size:0.85rem; font-weight:600;">Items: ${appData.items.length}</div>
+                            </div>
+                            <button id="settings-clear-btn" style="width:100%; padding:10px; background:rgba(255,82,82,0.1); color:var(--danger-color); border:1px solid rgba(255,82,82,0.2); border-radius:12px; font-weight:600; cursor:pointer; font-family:Poppins,sans-serif;">🗑️ Borrar todos los datos</button>
+                        </div>
+                        ${currentUser ? `
+                        <div style="border-top:1px solid var(--border-color); padding-top:16px;">
+                            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-secondary); margin-bottom:10px;">🔐 Tu cuenta</div>
+                            <div style="background:var(--bg-primary); border-radius:14px; padding:14px; margin-bottom:10px;">
+                                <div style="font-size:0.85rem; font-weight:600;">${currentUser.displayName || 'Usuario'}</div>
+                                <div style="font-size:0.75rem; color:var(--text-secondary);">${currentUser.email}</div>
+                                <div style="font-size:0.72rem; color:var(--success-color); margin-top:4px; font-weight:600;">☁️ Datos en la nube</div>
+                            </div>
+                            <button id="settings-logout-btn" style="width:100%; padding:10px; background:rgba(255,82,82,0.1); color:var(--danger-color); border:1px solid rgba(255,82,82,0.2); border-radius:12px; font-weight:600; cursor:pointer; font-family:Poppins,sans-serif;">🚪 Cerrar sesión</button>
+                        </div>` : ''}
+                        <div style="text-align:center; border-top:1px solid var(--border-color); padding-top:10px;">
+                            <p style="font-size:0.78rem; color:var(--text-secondary);">[Mi App] v1.0 · Plantilla Rose</p><!-- CAMBIAR -->
+                        </div>
+                    </div>
+                </div>`;
+
+            document.body.appendChild(modal);
+            modal.querySelector('.close-modal-settings').addEventListener('click', () => document.body.removeChild(modal));
+            modal.addEventListener('click', e => { if (e.target === modal) document.body.removeChild(modal); });
+
+            const clearBtn = modal.querySelector('#settings-clear-btn');
+            if (clearBtn) clearBtn.addEventListener('click', () => {
+                if (!confirm('¿Borrar todos los datos? Esta acción no se puede deshacer.')) return;
+                appData = { items: [] };
+                saveData();
+                renderAll();
+                showNotification('Datos borrados');
+                document.body.removeChild(modal);
+            });
+
+            const logoutBtn = modal.querySelector('#settings-logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', () => {
+                document.body.removeChild(modal);
+                handleLogout();
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  ARRANQUE
+        // ═══════════════════════════════════════════════════════
+        document.addEventListener('DOMContentLoaded', function() {
+            checkExistingSession();
+        });
+    </script>
+</body>
+</html>
